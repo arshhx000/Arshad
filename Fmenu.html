@@ -15,9 +15,9 @@
           colors: {
             te: {
               bg: '#EBE9E1',
-              darkbg: '#141416',
+              darkbg: '#252528',
               panel: '#F4F2EC',
-              darkpanel: '#1E1E22',
+              darkpanel: '#303035',
               orange: '#FF4E00',
               yellow: '#FFC700',
               green: '#00D66C',
@@ -65,6 +65,166 @@
     .tactile-btn:active {
       transform: translateY(2px);
     }
+
+    /* CHARCOAL + BURGUNDY GRADIENT DESIGN SYSTEM */
+    body {
+      background:
+        radial-gradient(ellipse at 12% 0%, rgba(116, 35, 57, 0.12), transparent 38%),
+        #252528 !important;
+    }
+
+    .bg-te-darkbg { background-color: #252528 !important; }
+    .bg-te-darkpanel { background-color: #303035 !important; }
+
+    /* Gradient cards: no visible white outline */
+    .bg-te-glassDark {
+      background:
+        linear-gradient(145deg,
+          rgba(111, 39, 59, 0.48) 0%,
+          rgba(48, 43, 48, 0.94) 48%,
+          rgba(39, 39, 43, 0.98) 100%) !important;
+      border-color: transparent !important;
+      box-shadow:
+        0 12px 34px rgba(0, 0, 0, 0.20),
+        inset 0 1px 0 rgba(255, 255, 255, 0.035) !important;
+    }
+
+    /* Active tabs and selected day use the same gradient pill language */
+    #tab-mess.bg-te-orange,
+    #tab-timetable.bg-te-orange,
+    .day-btn.bg-te-orange {
+      background: linear-gradient(115deg, #b83d5b 0%, #743044 48%, #302a30 100%) !important;
+      color: #fff !important;
+      border-color: rgba(231, 112, 139, 0.42) !important;
+      box-shadow:
+        0 7px 20px rgba(130, 37, 62, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+    }
+
+    .day-btn:not(.bg-te-orange) {
+      background: #303035 !important;
+      border-color: rgba(255, 255, 255, 0.055) !important;
+    }
+
+    /* Subtle gradient treatment for interactive controls */
+    button.tactile-btn {
+      transition:
+        transform 120ms ease,
+        filter 160ms ease,
+        background 160ms ease,
+        box-shadow 160ms ease;
+    }
+
+    button.tactile-btn:hover { filter: brightness(1.10); }
+    button.tactile-btn:active { transform: translateY(1px) scale(0.99); }
+
+    /* Keep the outer mode switch quiet; the selected pill carries the emphasis */
+    section .bg-te-darkpanel.border {
+      background: rgba(48, 48, 53, 0.88) !important;
+      border-color: rgba(255, 255, 255, 0.055) !important;
+    }
+
+    /* Softer secondary chips and time badges on charcoal */
+    .bg-black\\/40 { background: rgba(18, 18, 21, 0.38) !important; }
+    .text-te-gray { color: #A5A5AD !important; }
+
+    @media (max-width: 640px) {
+      body { background-color: #252528 !important; }
+      .bg-te-glassDark { border-radius: 1.35rem !important; }
+    }
+
+
+    /* REFINED TEXT, GREEN LABELS & EXTRA-ROUNDED SHAPES */
+    :root {
+      --ui-charcoal: #252528;
+      --ui-panel: #303035;
+      --ui-green: #00C978;
+      --ui-green-deep: #008F58;
+      --ui-white: #FFFFFF;
+    }
+
+    /* White typography throughout, including secondary labels */
+    body,
+    body * {
+      color: var(--ui-white);
+    }
+    .text-te-gray,
+    .text-te-lightText,
+    .text-te-darkText {
+      color: #FFFFFF !important;
+    }
+
+    /* Green label chips with white lettering */
+    .inline-flex.items-center.gap-1\\.5.px-2\\.5.py-1,
+    .inline-flex.items-center.gap-1.px-2\\.5.py-0\\.5,
+    .inline-flex.items-center.gap-1\\.5.px-2\\.5.py-1.rounded-xl,
+    .inline-flex.items-center.gap-1.px-2\\.5.py-0\\.5.rounded-lg {
+      background: linear-gradient(135deg, #00B96B, #087A4D) !important;
+      color: #FFFFFF !important;
+      border-color: transparent !important;
+      border-radius: 9999px !important;
+    }
+
+    /* Ensure text and icons inside label chips stay white */
+    .inline-flex.items-center.gap-1\\.5.px-2\\.5.py-1 *,
+    .inline-flex.items-center.gap-1.px-2\\.5.py-0\\.5 * {
+      color: #FFFFFF !important;
+    }
+
+    /* Green active-status labels */
+    .absolute.top-0.right-0 {
+      background: linear-gradient(135deg, #00B96B, #087A4D) !important;
+      color: #FFFFFF !important;
+      border-radius: 0 1.35rem 0 1.35rem !important;
+    }
+
+    /* Keep the burgundy gradient on primary controls, with softer pill geometry */
+    #tab-mess,
+    #tab-timetable {
+      border-radius: 9999px !important;
+    }
+    .day-btn {
+      border-radius: 1.5rem !important;
+    }
+
+    /* More rounded cards and containers */
+    .bg-te-glassDark,
+    #mess-view > div,
+    #timetable-view > div {
+      border-radius: 2rem !important;
+    }
+    #mess-view > div {
+      padding: 1.5rem !important;
+    }
+    #timetable-view > div {
+      border-radius: 1.75rem !important;
+    }
+
+    /* Round menu item chips and time badges */
+    .bg-white\\/10,
+    .bg-black\\/40 {
+      border-radius: 9999px !important;
+    }
+
+    /* Keep green accents consistent without changing the charcoal canvas */
+    .text-te-orange,
+    .text-te-yellow,
+    .text-indigo-400 {
+      color: #FFFFFF !important;
+    }
+    .bg-te-orange,
+    .bg-te-yellow,
+    .bg-indigo-500\\/20 {
+      color: #FFFFFF !important;
+    }
+
+    @media (max-width: 640px) {
+      #mess-view > div,
+      #timetable-view > div {
+        border-radius: 1.65rem !important;
+      }
+    }
+
   </style>
 </head>
 
