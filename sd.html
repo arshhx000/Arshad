@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#111210" />
-<title>For MOM</title>
+<title>FOR MOM</title>
 <style>
 :root{--bg:#111210;--panel:#191a17;--panel2:#20211d;--line:#383a32;--text:#f2f0e8;--muted:#9a9b8e;--acid:#d8ff3e;--orange:#ff784d;--blue:#8fd8ff;--radius:14px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;min-height:100vh;overflow-x:hidden}
@@ -89,15 +89,91 @@ textarea,#statusInput,.status-select{background:#242327;color:#fff;border:1px so
 </style>
 
 
+
+<style id="streak-visual-updates">
+.runtime-status{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.streak-stat .diamond{
+  background:linear-gradient(145deg,#22c875,#087a4b 58%,#064c35)!important;
+  border:1px solid rgba(80,255,166,.38)!important;
+  box-shadow:0 18px 44px rgba(0,0,0,.24),0 0 32px rgba(20,190,105,.16),inset 0 1px 0 rgba(255,255,255,.18)!important;
+}
+.streak-stat .stat-kicker{color:#42e58f!important}
+.remaining-stat .stat-kicker{color:#ff526b!important}
+.remaining-stat .diamond{
+  background:linear-gradient(145deg,#ff526b,#b51f3d 58%,#68172b)!important;
+  border:1px solid rgba(255,110,132,.48)!important;
+  box-shadow:0 18px 44px rgba(0,0,0,.24),0 0 28px rgba(210,35,70,.16),inset 0 1px 0 rgba(255,255,255,.18)!important;
+}
+.quote-card{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  gap:13px;margin:4px 0 34px;padding:28px 24px;min-height:150px;border-radius:26px;
+  background:linear-gradient(135deg,rgba(120,32,58,.52),rgba(48,39,47,.88) 58%,rgba(30,31,34,.95));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 16px 38px rgba(0,0,0,.18);
+}
+.quote-kicker,.quote-footer{font:800 9px ui-monospace,monospace;letter-spacing:.17em;color:#ff718b}
+.quote-card p{margin:0;max-width:760px;color:#fff;font-size:clamp(17px,2.4vw,25px);line-height:1.4;font-weight:700;letter-spacing:-.025em}
+.quote-footer{color:rgba(255,255,255,.52);font-size:8px}
+</style>
+
+
+<style id="scale-and-mobile-refinement">
+/* Uniform 10% visual reduction while preserving the original font family. */
+html{zoom:.9}
+body{font-family:Arial,Helvetica,sans-serif;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.shell{width:100%;max-width:1440px;margin-inline:auto}
+.timer-dashboard,.quote-card{min-width:0}
+.timer-dashboard>*{min-width:0}
+.quote-card p{overflow-wrap:anywhere}
+@media(max-width:900px){
+  .shell{padding:20px 22px 34px}
+}
+@media(max-width:650px){
+  .shell{padding:16px 14px 26px}
+  .timer-dashboard{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+    gap:14px!important;
+    align-items:stretch!important;
+  }
+  .timer-panel{
+    grid-column:1 / -1!important;
+    grid-row:1!important;
+    min-height:0!important;
+    padding:25px 18px!important;
+    border-radius:27px!important;
+    gap:18px!important;
+  }
+  .streak-stat{grid-column:1!important;grid-row:2!important;gap:14px!important}
+  .remaining-stat{grid-column:2!important;grid-row:2!important;gap:14px!important}
+  .side-stat{padding:14px 8px!important}
+  .side-stat .diamond{width:min(34vw,138px)!important;max-width:138px}
+  .stat-kicker{font-size:10px!important;letter-spacing:.12em!important;line-height:1.35}
+  .diamond-content strong{font-size:clamp(30px,9vw,46px)!important}
+  .diamond-content span{font-size:9px!important;letter-spacing:.08em!important}
+  .timer-ring{width:min(66vw,270px)!important;height:min(66vw,270px)!important}
+  .timer-ring-inner{width:calc(100% - 20px)!important;height:calc(100% - 20px)!important}
+  #timerDisplay{font-size:clamp(28px,8vw,42px)!important}
+  .streak-update-pill{padding:11px 14px!important;gap:8px!important;width:100%}
+  .streak-update-pill strong{font-size:12px!important}
+  .quote-card{margin:14px 0 24px!important;padding:22px 18px!important;min-height:135px!important;border-radius:22px!important;gap:11px!important}
+  .quote-card p{font-size:clamp(16px,4.5vw,21px)!important;line-height:1.42!important}
+}
+@media(max-width:380px){
+  .shell{padding-inline:11px}
+  .timer-panel{padding:21px 13px!important}
+  .streak-update-pill{flex-wrap:wrap}
+  .side-stat .diamond{width:31vw!important}
+  .stat-kicker{font-size:9px!important}
+  .quote-card p{font-size:16px!important}
+}
+</style>
+
 </head>
 <body>
 <div class="app-shell">
   <div class="workspace">
     <div class="shell">
-      <header class="topbar">
-        <div class="brand"><div class="brand-mark">/</div><div>Distribution</div></div>
-        <div class="top-meta"><span id="syncStatus">CONNECTING…</span><span class="meta-extra" id="todayDate">-- / -- / ----</span></div>
-      </header>
+      <div class="runtime-status" aria-live="polite"><span id="syncStatus">CONNECTING…</span><span id="todayDate">-- / -- / ----</span></div>
       <section id="homePage" aria-label="Home dashboard">
       <section class="timer-dashboard" aria-label="Streak and timer dashboard">
         <article class="side-stat streak-stat">
@@ -119,9 +195,10 @@ textarea,#statusInput,.status-select{background:#242327;color:#fff;border:1px so
           <div class="diamond"><div class="diamond-content"><strong id="daysRemaining">21</strong><span>DAYS LEFT</span></div></div>
         </article>
       </section>
-      <section class="dashboard-note">
-        <span class="green-label">DAILY CHECKPOINT</span>
-        <p>Your streak advances automatically after each 24-hour cycle. Your streak is saved to Firebase and continues while you are away.</p>
+            <section class="quote-card" aria-label="Daily motivation quote">
+        <span class="quote-kicker">A NOTE TO YOURSELF</span>
+        <p id="motivationQuote">You have potential. You just need to use it every day.</p>
+        <span class="quote-footer">A NEW REMINDER EVERY 30 SECONDS</span>
       </section>
       </section>
           </div>
@@ -134,6 +211,37 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/12.19.0/fireba
 import {
   getFirestore, doc, getDoc, setDoc, onSnapshot, runTransaction, serverTimestamp
 } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
+
+
+const MOTIVATION_QUOTES = [
+  "You have potential. You just need to use it every day.",
+  "You taught yourself design. You can become great at coding and AI too.",
+  "Your future depends on the choices you make today.",
+  "Don't waste your time on things that give you only temporary pleasure.",
+  "You don't want to regret wasting your best years.",
+  "Your goal is to become skilled, successful, and financially independent.",
+  "You are capable of learning anything if you stay consistent.",
+  "An urge is just a thought. You don't have to act on it.",
+  "Control your actions instead of letting your mind control you.",
+  "When you feel bored, learn something, build something, or exercise.",
+  "Every small good decision takes you closer to your dream.",
+  "Stop wasting time. Your ideas deserve your effort.",
+  "You don't have to be perfect. Just keep improving every day.",
+  "Think about your future self. Make him proud of you.",
+  "Don't give up on yourself. Get up, move on, and focus on your goals."
+];
+
+let quoteIndex = 0;
+function rotateMotivationQuote() {
+  const quote = document.getElementById("motivationQuote");
+  if (!quote) return;
+  quote.style.opacity = "0";
+  window.setTimeout(() => {
+    quoteIndex = (quoteIndex + 1) % MOTIVATION_QUOTES.length;
+    quote.textContent = MOTIVATION_QUOTES[quoteIndex];
+    quote.style.opacity = "1";
+  }, 250);
+}
 
 const firebaseConfig = {
   apiKey: "AIzaSyC1Yqeigl0nQlPaKEi2D2MsYg8lqCp9nhM",
@@ -390,6 +498,7 @@ window.addEventListener("beforeunload", () => {
 });
 
 initializeTracker();
+window.setInterval(rotateMotivationQuote, 30000);
 </script>
 </body>
 </html>
