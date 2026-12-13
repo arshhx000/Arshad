@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Portfolio for Md Arshad Alam, UI/UX designer and learning experience design enthusiast." />
+    <title>Md Arshad Alam — UI/UX Designer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root { --bg:#0e0d11; --surface:#15141a; --line:#2a2931; --muted:#918e98; --text:#f4f3f6; --lime:#c7f36a; --blue:#55a4ff; }
+      * { box-sizing:border-box; }
+      html { scroll-behavior:smooth; }
+      body { margin:0; background:var(--bg); color:var(--text); font-family:"Space Grotesk",Arial,sans-serif; line-height:1.5; }
+      body.light { --bg:#f5f4ef; --surface:#ebe9e3; --line:#d7d4cc; --muted:#69666d; --text:#18161b; --lime:#5c8214; }
+      body::before { content:""; position:fixed; inset:0; pointer-events:none; opacity:.08; background-image:radial-gradient(#fff .55px,transparent .55px); background-size:5px 5px; mask-image:linear-gradient(to bottom,black,transparent 70%); }
+      a { color:inherit; text-decoration:none; }
+      .container { max-width:940px; margin:0 auto; padding:0 28px; }
+      nav { height:70px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid rgba(255,255,255,.05); }
+      .brand { display:flex; align-items:center; font-weight:800; letter-spacing:-.7px; }
+      .brand-mark { width:27px; height:27px; border:1px solid #6d6a75; display:grid; place-items:center; border-radius:0; color:var(--lime); font-family:"IBM Plex Mono"; font-size:11px; }
+      .links { display:flex; gap:22px; color:var(--muted); font-family:"IBM Plex Mono"; font-size:10px; font-weight:500; letter-spacing:.25px; text-transform:uppercase; }
+      .links a:hover { color:white; }
+      .hero { padding:86px 0 62px; position:relative; }
+      .profile-photo { position:absolute; right:0; top:86px; width:142px; height:142px; padding:6px; border:1px solid #4a4850; background:#121117; }
+      .profile-photo::before { content:"PROFILE / 01"; position:absolute; left:-38px; top:50%; color:#8e8a95; font:9px "IBM Plex Mono"; letter-spacing:.8px; transform:rotate(-90deg) translateY(-50%); transform-origin:left top; }
+      .profile-photo img { width:100%; height:100%; object-fit:cover; display:block; filter:grayscale(20%) contrast(1.04); }
+      .eyebrow { display:flex; gap:10px; align-items:center; color:var(--lime); font-size:11px; font-family:"IBM Plex Mono"; text-transform:uppercase; letter-spacing:1px; }
+      .pulse { width:7px;height:7px;border-radius:50%; background:var(--lime); box-shadow:0 0 0 5px rgba(199,243,106,.12); }
+      h1 { font-size:clamp(43px,7vw,75px); letter-spacing:-4px; line-height:.99; max-width:700px; margin:20px 0 22px; font-weight:800; }
+      .hero-copy { max-width:600px; color:#aaa7b0; font-size:18px; letter-spacing:-.4px; }
+      .hero-bottom { display:flex; align-items:flex-end; justify-content:space-between; margin-top:55px; }
+      .availability { font-family:"IBM Plex Mono"; font-size:11px; color:var(--muted); }
+      .availability strong { color:var(--text); font-weight:400; }
+      .scroll { font-family:"IBM Plex Mono"; font-size:11px; color:var(--muted); display:flex; gap:9px; align-items:center; }
+      .scroll::before { content:""; width:35px; height:1px; background:var(--line); }
+      section { border-top:1px solid var(--line); padding:82px 0; }
+      .section-label { color:#77737f; font-family:"IBM Plex Mono"; font-size:11px; letter-spacing:1px; text-transform:uppercase; margin-bottom:18px; }
+      h2 { font-size:30px; letter-spacing:-1.7px; line-height:1.15; margin:0 0 35px; }
+      .intro-row { display:flex; justify-content:space-between; align-items:start; gap:45px; margin-bottom:40px; }
+      .intro-row p { color:var(--muted); max-width:390px; margin:4px 0 0; font-size:14px; }
+      .work-list { border-top:1px solid var(--line); }
+      .work-item { display:grid; grid-template-columns:1.6fr 1fr auto; gap:20px; align-items:center; padding:25px 0; border-bottom:1px solid var(--line); transition:.2s ease; }
+      .work-item:hover { padding-left:10px; background:linear-gradient(90deg,rgba(255,255,255,.025),transparent); }
+      .work-title { font-size:18px; font-weight:700; letter-spacing:-.7px; } .role { color:var(--muted); font-family:"IBM Plex Mono"; font-size:10px; margin-top:4px; text-transform:uppercase; }
+      .work-detail { color:#8e8b95; font-size:12px; line-height:1.6; }.date { text-align:right; font-family:"IBM Plex Mono"; font-size:10px; color:#aaa7b0; }.location { color:#66636d; margin-top:4px; }
+      .arrow { color:var(--lime); font-size:20px; }
+      .chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:29px; }.chip { padding:7px 11px; border:1px solid var(--line); border-radius:100px; color:#c2bec8; font-size:11px; }
+      .projects { display:grid; grid-template-columns:1fr 1fr; gap:15px; }.project { min-height:300px; padding:23px; border:1px solid var(--line); border-radius:0; background:var(--surface); display:flex; flex-direction:column; justify-content:space-between; overflow:hidden; position:relative; transition:transform .25s, border-color .25s; }.project:hover { transform:translateY(-5px); border-color:#51505a; }.project:first-child { grid-column:span 2; min-height:350px; background:linear-gradient(130deg,#20241c,#121417 55%,#101015); }.project-visual { position:absolute; right:26px; bottom:25px; width:43%; height:54%; border:1px solid rgba(199,243,106,.35); border-radius:0; background:linear-gradient(145deg,rgba(199,243,106,.2),rgba(199,243,106,.02)); transform:rotate(-7deg); }.project-visual::after { content:""; position:absolute; inset:14px; border:1px solid rgba(255,255,255,.15); border-radius:0; background:repeating-linear-gradient(to bottom,transparent 0 23px,rgba(255,255,255,.09) 24px); }.project:nth-child(2) { background:linear-gradient(145deg,#181520,#111015); }.project:nth-child(3) { background:linear-gradient(145deg,#101b20,#101015); }.project-tag { color:var(--lime); font-family:"IBM Plex Mono"; font-size:10px; text-transform:uppercase; letter-spacing:.8px; }.project h3 { max-width:430px; font-size:clamp(22px,3vw,34px); letter-spacing:-1.7px; line-height:1.1; margin:10px 0; }.project p { color:#aaa7b0; font-size:13px; max-width:420px; margin:0; }.project-footer { display:flex; align-items:center; justify-content:space-between; position:relative; z-index:2; }.tech { font-family:"IBM Plex Mono"; color:#8e8a95; font-size:10px; }.round-arrow { display:grid; place-items:center; height:36px; width:36px; border:1px solid #46444d; border-radius:0; color:var(--text); }
+      .writing { display:grid; grid-template-columns:1fr 1fr; gap:60px; }.quote { border:1px solid var(--line); border-radius:0; padding:30px; background:linear-gradient(140deg,#15141a,#111015); align-self:start; }.quote blockquote { font-family:"IBM Plex Mono"; line-height:1.7; font-size:15px; color:#d1ced5; margin:0; }.quote cite { color:#827f89; font-family:"IBM Plex Mono"; font-size:11px; font-style:normal; display:block; text-align:right; margin-top:17px; }.post { display:grid; grid-template-columns:1fr auto; gap:15px; padding:18px 0; border-top:1px solid var(--line); }.post:last-child { border-bottom:1px solid var(--line); }.post h3 { margin:0 0 5px; font-size:15px; letter-spacing:-.5px; }.post p,.post time { color:var(--muted); font-size:11px; margin:0; }.post time { white-space:nowrap; font-family:"IBM Plex Mono"; }
+      .contact { text-align:center; padding:110px 0; }.contact h2 { font-size:clamp(39px,6vw,63px); letter-spacing:-3.5px; margin:10px auto 19px; max-width:650px; }.contact p { color:var(--muted); font-size:15px; }.email { display:inline-flex; margin-top:23px; border-bottom:1px solid var(--lime); padding:8px 2px; color:var(--lime); font-family:"IBM Plex Mono"; font-size:14px; }
+      footer { border-top:1px solid var(--line); padding:25px 0 35px; display:flex; justify-content:space-between; color:#6f6b75; font:11px "IBM Plex Mono"; }.socials { display:flex; gap:16px; }.socials a:hover { color:white; }
+      @media (max-width:650px) { .container{padding:0 20px}.links{display:none}.hero{padding:65px 0 48px}.profile-photo{position:relative; top:auto; right:auto; margin:25px 0 0; width:105px; height:105px; float:right}.profile-photo::before{display:none}h1{letter-spacing:-2.7px; padding-top:28px}.hero-bottom{margin-top:38px; clear:both}.intro-row,.writing{display:block}.intro-row p{margin-top:12px}.work-item{grid-template-columns:1fr auto}.work-detail{display:none}.projects{grid-template-columns:1fr}.project:first-child{grid-column:auto}.project{min-height:260px}.project-visual{width:48%;height:37%}.writing .quote{margin-bottom:38px}.contact{padding:82px 0}footer{gap:18px; flex-direction:column}.date{font-size:9px}.arrow{display:none} }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <nav>
+        <a href="#home" class="brand" aria-label="Back to home"><span class="brand-mark">MA</span></a>
+        <div class="links"><a href="#work">Work</a><a href="#projects">Projects</a><a href="#notes">Approach</a><a href="#contact">Contact</a><a href="#" aria-label="GitHub profile">GitHub ↗</a><a href="#" aria-label="LinkedIn profile">LinkedIn ↗</a></div>
+      </nav>
+
+      <main>
+        <section class="hero" id="home">
+          <div class="eyebrow"><span class="pulse"></span> UI/UX designer · learning experience enthusiast</div>
+          <div class="profile-photo"><img src="assets/arsh_photo.jpeg" alt="Portrait of Md Arshad Alam" /></div>
+          <h1>Designing learning<br>that feels clear.</h1>
+          <p class="hero-copy">I'm Md Arshad Alam, a Computer Science undergraduate focused on intuitive, engaging, and user-centred digital experiences.</p>
+          <div class="hero-bottom"><div class="availability">BASED IN <strong>ANDHRA PRADESH, INDIA</strong><br>OPEN TO <strong>OPPORTUNITIES</strong></div><a class="scroll" href="#work">SCROLL TO EXPLORE</a></div>
+        </section>
+
+        <section id="work">
+          <div class="intro-row"><div><div class="section-label">01 / Experience</div><h2>Learning by making<br>with people.</h2></div><p>From campus advocacy to student-community outreach, I enjoy making technology feel more approachable and useful.</p></div>
+          <div class="work-list">
+            <a class="work-item" href="#projects"><div><div class="work-title">Perplexity AI</div><div class="role">CAMPUS AMBASSADOR</div></div><div class="work-detail">Represented Perplexity AI and encouraged exploration of AI-powered learning and research tools.</div><div class="date">AUG — NOV 2025<div class="location">SRM UNIVERSITY</div></div><div class="arrow">↗</div></a>
+            <a class="work-item" href="#projects"><div><div class="work-title">Unstoppable Club</div><div class="role">MARKETING TEAM MEMBER</div></div><div class="work-detail">Contributed to promotional campaigns, communication, and outreach for student initiatives.</div><div class="date">2025 — NOW<div class="location">SRM UNIVERSITY</div></div><div class="arrow">↗</div></a>
+          </div>
+          <div class="chips"><span class="chip">User journeys</span><span class="chip">Information hierarchy</span><span class="chip">Figma</span><span class="chip">Prototyping</span><span class="chip">React</span><span class="chip">Next.js</span></div>
+        </section>
+
+        <section id="projects">
+          <div class="section-label">02 / Selected work</div><h2>Thoughtful systems<br>for real people.</h2>
+          <div class="projects">
+            <a class="project" href="#contact"><div class="project-visual"></div><div><div class="project-tag">UI/UX design · 2025</div><h3>Unite X — a student networking platform.</h3><p>A 13-screen high-fidelity desktop experience for onboarding, feeds, communities, events, and profiles.</p></div><div class="project-footer"><span class="tech">USER JOURNEYS · FIGMA</span><span class="round-arrow">↗</span></div></a>
+            <a class="project" href="#contact"><div><div class="project-tag">Product & UX · 2025</div><h3>FlurrHQ — email campaigns, made manageable.</h3><p>A clear campaign workflow spanning recipients, templates, scheduling, delivery, and reporting.</p></div><div class="project-footer"><span class="tech">REACT · NODE.JS · POSTGRESQL</span><span class="round-arrow">↗</span></div></a>
+            <a class="project" href="#contact"><div><div class="project-tag">Product concept · 2026</div><h3>Samarth — public procurement, made accessible.</h3><p>A startup-friendly platform helping departments and eligible startups discover and act on challenges.</p></div><div class="project-footer"><span class="tech">SMART INDIA HACKATHON · UX</span><span class="round-arrow">↗</span></div></a>
+          </div>
+        </section>
+
+        <section id="notes">
+          <div class="section-label">03 / Approach</div><div class="writing"><div class="quote"><blockquote>“I use design thinking, visual communication, and technology to create meaningful learning experiences.”</blockquote><cite>— Md Arshad Alam</cite></div><div><h2>Tools I work with.</h2><div class="post"><div><h3>Design</h3><p>Figma, wireframing, high-fidelity prototyping, Auto Layout, UI design, and design systems.</p></div><time>01</time></div><div class="post"><div><h3>Development</h3><p>HTML, CSS, JavaScript, React.js, Next.js, Python, Node.js, MongoDB, C, and C++.</p></div><time>02</time></div><div class="post"><div><h3>Platforms</h3><p>Git, GitHub, VS Code, Trello, Postman, and Vercel.</p></div><time>03</time></div></div></div>
+        </section>
+
+        <section class="contact" id="contact"><div class="section-label">04 / Say hello</div><h2>Let's build something meaningful.</h2><p>Interested in design, learning experiences, or a thoughtful collaboration?</p><a class="email" href="tel:+918252445069">+91 82524 45069 ↗</a></section>
+      </main>
+      <footer><span>© 2026 MD ARSHAD ALAM</span><div class="socials"><a href="#">LINKEDIN</a><a href="#">GITHUB</a></div><span>MADE WITH INTENTION</span></footer>
+    </div>
+  </body>
+</html>
